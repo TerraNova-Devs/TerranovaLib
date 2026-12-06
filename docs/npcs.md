@@ -113,6 +113,40 @@ pin with the NPC's name at its stored spot, with its face if it has a player ski
 - Without HeroicMap or Citizens the layer stays off. When the lib is disabled,
   HeroicMap drops the layer itself.
 
+## Quest markers
+
+"!" (a quest waits here) and "?" (a quest can be handed in) over an NPC, each
+player sees only the markers whose BetonQuest condition holds for them. Set in
+the NPC's definition:
+
+```yaml
+friedolin:
+  # ...
+  quest-markers:
+    - type: side                    # profession, event, side, repeat or main
+      new: willkommen>canStart      # BetonQuest condition, package>condition
+      done: willkommen>readyToReturn
+```
+
+- **Look:** `quest-markers.types` in `config.yml`, MiniMessage per type and
+  state. The defaults are coloured `!` and `?` (green profession, purple event,
+  gold side, blue repeat, red main) and need no resource pack. The drawn markers
+  (`design/QuestMarker`, approved 06.12.) go in as glyphs of the pack, then the
+  texts point at them, e.g. `<font:terranova:quest_markers></font>`. A new
+  type is a new entry there.
+- **Which one:** a "?" comes before a "!", otherwise the marker listed first
+  wins. One marker per NPC and player.
+- **Packets only:** a text display that exists only on the player's client,
+  nothing is spawned in the world. Billboard, no background, full light, size
+  `quest-markers.scale`, `quest-markers.height` blocks above the NPC.
+- **Cost:** without any `quest-markers` in a definition nothing runs. With
+  some, once a second for each player within `quest-markers.range` blocks of
+  a marked NPC: its conditions are tested and only changes are sent.
+- **Errors:** a condition that does not parse or fails is logged once and
+  counts as false until `/tnpc reload`; a type missing in `config.yml` is
+  logged once. Without BetonQuest the markers stay hidden (one log line).
+  Changed definitions take effect with `/tnpc reload`.
+
 ## History
 
 Lived in BetonquestAdditions, now in TerranovaLib. `tnpc`, `/tnpc`,

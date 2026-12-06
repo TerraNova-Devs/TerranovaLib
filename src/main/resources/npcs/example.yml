@@ -24,3 +24,11 @@
 #   # it exists, it is taken over instead of creating a second one; elsewhere a
 #   # new NPC is created. /npc info shows the UUID.
 #   replaces: e8cfe600-1ef7-450f-959c-19578ef3a3eb
+#   # Optional: "!" (new) and "?" (done) over the NPC, each shown to the players for whom
+#   # the BetonQuest condition holds (package>condition). type is one of quest-markers.types in
+#   # config.yml: profession, event, side, repeat or main. A quest to hand in comes before a
+#   # new one; otherwise the marker listed first wins.
+#   quest-markers:
+#     - type: side
+#       new: harbour>canStartRope
+#       done: harbour>ropeDelivered

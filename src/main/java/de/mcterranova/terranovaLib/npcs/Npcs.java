@@ -46,10 +46,13 @@ public final class Npcs implements Listener {
 
     private final File definitionFolder;
 
+    private final QuestMarkers markers;
+
     private Npcs(final JavaPlugin plugin) {
         this.plugin = plugin;
         this.npcs = new NpcReconciler(plugin);
         this.definitionFolder = new File(plugin.getDataFolder(), "npcs");
+        this.markers = new QuestMarkers(plugin, npcs);
     }
 
     /**
@@ -65,8 +68,10 @@ public final class Npcs implements Listener {
             if (BetonQuestHook.register(plugin, feature.npcs)) {
                 plugin.getLogger().info("BetonQuest NPC type '" + BetonQuestHook.TYPE + "' registered.");
             }
+            QuestConditions.attach(plugin, feature.markers);
         });
         plugin.getServer().getPluginManager().registerEvents(feature, plugin);
+        plugin.getServer().getPluginManager().registerEvents(feature.markers, plugin);
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
                 event.registrar().register("tnpc", "Manages NPCs defined in TerranovaLib/npcs.", List.of(),
                         feature.new NpcCommand()));
@@ -108,6 +113,7 @@ public final class Npcs implements Listener {
             plugin.getLogger().warning("No NPC definitions in " + definitionFolder + ": NPCs without a definition are kept.");
         }
         npcs.reconcile(definitions, removeOrphans);
+        markers.update(definitions);
         if (reportTo != null) {
             reportTo.sendRichMessage("<green>" + definitions.size() + " NPC(s) in sync.");
         }

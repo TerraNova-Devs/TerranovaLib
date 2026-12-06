@@ -7,6 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -19,10 +20,11 @@ import java.util.regex.Pattern;
  * @param replaces Citizens UUID of the NPC that existed before this definition (e.g. on Prod). It is
  *                 taken over instead of creating a new one; UUIDs are unique across servers, so a
  *                 server without it simply gets a new NPC
+ * @param markers  "!" and "?" over the NPC, see {@link QuestMarkers}
  */
 record NpcDefinition(String id, String name, EntityType type, String location, @Nullable String skinName,
                      @Nullable String skinTexture, @Nullable String skinSignature, boolean lookClose,
-                     boolean protect, @Nullable UUID replaces) {
+                     boolean protect, @Nullable UUID replaces, List<QuestMarker> markers) {
 
     static final Pattern ID = Pattern.compile("[a-z0-9_-]+");
 
@@ -46,7 +48,7 @@ record NpcDefinition(String id, String name, EntityType type, String location, @
         final NpcDefinition definition = new NpcDefinition(id, section.getString("name", id), type, location,
                 section.getString("skin.name"), texture, signature,
                 section.getBoolean("look-close", true), section.getBoolean("protected", true),
-                replaces(id, section.getString("replaces")));
+                replaces(id, section.getString("replaces")), QuestMarker.parse(id, section.getMapList("quest-markers")));
         definition.coordinates();
         return definition;
     }
