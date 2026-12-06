@@ -20,3 +20,22 @@ npcs:
   # missing folder can wipe NPCs. NPCs placed by hand are never touched.
   remove-orphans: true
 
+
+# "!" and "?" over NPCs, per player by BetonQuest condition. Which NPC has which marker is set in its
+# definition (quest-markers, see npcs/example.yml); without one nothing runs.
+quest-markers:
+  # players further away than this (blocks) see no markers
+  range: 32
+  # gap between the top of the NPC and the marker, in blocks; the name sits in between
+  height: 0.6
+  # size of the marker text
+  scale: 2.0
+  # What each type shows, MiniMessage. "new": a quest waits here, "done": a quest can be handed in.
+  # Glyphs from the resource pack work too, e.g. "<font:terranova:quest_markers></font>"
+  # (images: design/QuestMarker). New types can be added here and used in the definitions.
+  types:
+    profession: {new: "<#5cb33a><b>!", done: "<#5cb33a><b>?"}
+    event: {new: "<#a356d6><b>!", done: "<#a356d6><b>?"}
+    side: {new: "<#dbb050><b>!", done: "<#dbb050><b>?"}
+    repeat: {new: "<#3f8fd6><b>!", done: "<#3f8fd6><b>?"}
+    main: {new: "<#e0242a><b>!", done: "<#e0242a><b>?"}
