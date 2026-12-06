@@ -5,6 +5,7 @@ import de.mcterranova.terranovaLib.dialoguehud.DialogueHud;
 import de.mcterranova.terranovaLib.ghostblocks.GhostBlocks;
 import de.mcterranova.terranovaLib.npcs.NpcMapLayer;
 import de.mcterranova.terranovaLib.npcs.Npcs;
+import de.mcterranova.terranovaLib.roseGUI.KeepCursorOnMenuSwitch;
 import de.mcterranova.terranovaLib.roseGUI.RoseGUIListener;
 import de.mcterranova.terranovaLib.utils.Chat;
 import de.mcterranova.terranovaLib.utils.PluginHooks;
@@ -29,6 +30,14 @@ public final class TerranovaLib extends JavaPlugin {
 
 
         Bukkit.getPluginManager().registerEvents(new RoseGUIListener(), this);
+
+        // the cursor stays put when one menu replaces another; reaches into Paper's network code, so a
+        // Paper update that breaks it must not take down the lib
+        try {
+            KeepCursorOnMenuSwitch.enable(this);
+        } catch (Exception | LinkageError e) {
+            getLogger().log(Level.SEVERE, "Cursor stays unguarded on menu switches", e);
+        }
 
         // VoteListener names the classes of NuVotifier, so only with NuVotifier;
         // the reminder only where the votes arrive, elsewhere it would not know who voted
